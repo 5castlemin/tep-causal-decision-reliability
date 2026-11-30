@@ -1,12 +1,15 @@
 from __future__ import annotations
 
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from research.supplementary_validation.s7.v4.s7_external_runner_v4 import _bind_run_training
 from research.supplementary_validation.s7.v2.s7_external_runner_v2 import sha
+from research.supplementary_validation.s7.v4 import s7_v4_resource_supervisor
 
 
 class SharedGeneratorBindingTests(unittest.TestCase):
@@ -68,6 +71,35 @@ class SharedGeneratorBindingTests(unittest.TestCase):
             (run_root / "training.csv").write_bytes(b"changed")
             with self.assertRaisesRegex(ValueError, "differs from sealed"):
                 _bind_run_training(generator, run_root, contract, {"execution_code_commit": "code-sha"}, lock_path, contract_path)
+
+
+class WindowsSupervisorPathTests(unittest.TestCase):
+    def test_disk_usage_receives_string_paths(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            runner = root / "noop.py"
+            runner.write_text("pass\n", encoding="utf-8")
+            observed = []
+            import psutil
+            disk_usage = psutil.disk_usage
+
+            def checked_disk_usage(path):
+                self.assertIsInstance(path, str)
+                observed.append(path)
+                return disk_usage(path)
+
+            args = [
+                "supervisor", "--stage", "INITIALIZATION", "--python", sys.executable,
+                "--runner", str(runner), "--lock", str(root / "lock.json"),
+                "--contract", str(root / "contract.json"), "--lock-sha256", "0" * 64,
+                "--source-root", str(root), "--generator-root", str(root / "generator"),
+                "--private-root", str(root / "telemetry"), "--public-output", str(root / "output"),
+                "--ledger", str(root / "ledger.json"), "--stage-cap-seconds", "10",
+                "--total-cap-seconds", "20", "--rss-cap-bytes", str(4 * 1024**3),
+            ]
+            with patch.object(sys, "argv", args), patch.object(psutil, "disk_usage", side_effect=checked_disk_usage):
+                s7_v4_resource_supervisor.main()
+            self.assertEqual(len(observed), 2)
 
 
 if __name__ == "__main__":

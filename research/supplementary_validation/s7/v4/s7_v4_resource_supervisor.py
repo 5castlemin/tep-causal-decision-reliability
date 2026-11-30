@@ -107,7 +107,8 @@ def main():
         raise SystemExit("cumulative wall cap already exhausted; refusing new stage")
     if prior_same_stage >= a.stage_cap_seconds:
         raise SystemExit("cumulative stage cap already exhausted; refusing stage retry")
-    if psutil.disk_usage(a.generator_root.parent if a.generator_root.parent.exists() else Path.cwd()).free <= 0:
+    disk_root = a.generator_root.parent if a.generator_root.parent.exists() else Path.cwd()
+    if psutil.disk_usage(str(disk_root)).free <= 0:
         raise SystemExit("no free disk space")
 
     cmd_stage = {"INITIALIZATION": "initialization", "FEASIBILITY_PILOT": "recommendation",
@@ -122,7 +123,7 @@ def main():
              "stage_cap_seconds": a.stage_cap_seconds, "total_cap_seconds": a.total_cap_seconds,
              "rss_cap_bytes": a.rss_cap_bytes,
              "available_ram_bytes_at_start": psutil.virtual_memory().available,
-             "disk_free_bytes_at_start": psutil.disk_usage(a.generator_root.parent if a.generator_root.parent.exists() else Path.cwd()).free}
+             "disk_free_bytes_at_start": psutil.disk_usage(str(disk_root)).free}
     ledger["active_stage"] = {"stage": a.stage, "started_at_utc": record["stage_started_at_utc"],
                               "prior_cumulative_seconds": prior, "prior_same_stage_elapsed_seconds": prior_same_stage,
                               "elapsed_stage_seconds": 0.0}
