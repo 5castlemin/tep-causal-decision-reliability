@@ -667,8 +667,8 @@
       "id": "S7-V2-01",
       "title": "Research 3.3 corrected large-line external validation",
       "status": "PARTIAL",
-      "evidence": "research/supplementary_validation/s7/v2/S7_V2_TECHNICAL_AUDIT.md; research/supplementary_validation/s7/v2/S7_V2_TEST_RESULTS.json; research/supplementary_validation/s7/v2/RESEARCH_S7_EXECUTION_LOCK_V2.json; research/supplementary_validation/s7/v2/RESEARCH_S7_PILOT_EXECUTION_LOCK_V2.json; research/supplementary_validation/s7/v2/S7_V2_GATE1_ATTEMPT_HISTORY.json",
-      "next_action": "Commit updated v2 execution locks bound to import-fix commit d6e341e, push and confirm exact-HEAD GitHub CI; then run pilot-attempt-02.",
+      "evidence": "research/supplementary_validation/s7/v2/S7_V2_TECHNICAL_AUDIT.md; research/supplementary_validation/s7/v2/S7_V2_TEST_RESULTS.json; research/supplementary_validation/s7/v2/RESEARCH_S7_EXECUTION_LOCK_V2.json; research/supplementary_validation/s7/v2/RESEARCH_S7_PILOT_EXECUTION_LOCK_V2.json; research/supplementary_validation/s7/v2/S7_V2_GATE1_ATTEMPT_HISTORY.json; attempts 01 and 02 both stopped before fitting with 0 G0/0 recommendations; supervisor first-run initialization fix committed at 14ed21f and covered by focused test.",
+      "next_action": "Push attempt-03 pilot lock bound to supervisor fix; verify exact-head GitHub Actions before running the six-G0 recommendation-only pilot.",
       "acceptance": "Gate 0 exactness and CI pass; Gate 1 runtime feasibility pass; then 400 G0, 24,000 sealed recommendations, 50,000 shared intervention responses and 10,000 bootstrap draws or an accurately recorded partial/block.",
       "depends_on": []
     }
@@ -1628,7 +1628,9 @@
     "diff_check": "PASS",
     "closeout_qa": "DOCUMENTATION_RELEASE_QA_IN_PROGRESS; no new experiment"
   },
-  "history": [],
+  "history": [
+    "2026-11-30: S7 Gate 1 attempt-02 failed before model fitting because supervisor heartbeat pre-created the run root; preserved report, 0/6 G0, 0/360 recommendations. Fixed initialization order and added a regression test; pilot-attempt-03 is locked pending exact-head CI."
+  ],
   "canonical_research_taxonomy": {
     "ids": [
       "Research 0",

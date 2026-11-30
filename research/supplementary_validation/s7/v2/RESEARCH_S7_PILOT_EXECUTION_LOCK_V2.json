@@ -1,11 +1,11 @@
 {
   "schema": "S7_V2_EXECUTION_LOCK_V1",
-  "execution_code_commit": "d6e341e3a656b937a167442b6b1c5a9fe0bdb583",
+  "execution_code_commit": "14ed21f825978a6a63d871d6f46cd9e8c76599a8",
   "code_sha256": {
     "research/supplementary_validation/s7/v2/s7_external_runner_v2.py": "287a2974f94ce83275944c68f9d93bc1f5c361be7bc449e0b14ae4eb2e002885",
     "research/supplementary_validation/s7/v2/task_zone_v2.py": "837a50876138a31afe3812a999fbfc85efb8618c94d50d9b9a8b98a09ea37ec6",
-    "research/supplementary_validation/s7/v2/s7_v2_resource_supervisor.py": "19bbedb24bc91019858ea50096b8522bc8b357ea2b50f445a8d08e718414c77c",
-    "tests/test_s7_v2_adapter.py": "32dd5a345b5779c86b53b8b45e72382a7836705d9551fa71836890d64533cb53",
+    "research/supplementary_validation/s7/v2/s7_v2_resource_supervisor.py": "745f8d7b8cd590fe76e8828b122a5a1eff6bf60835ea779c2e22e1ca09c039a5",
+    "tests/test_s7_v2_adapter.py": "6bcb2fdd9b5dffcd76a98fd87043a00b96bf9cbb26ba106e1b13717eb93a9d36",
     "research/supplementary_validation/s7/s7_external_runner.py": "a17b8ceafe618a3b60858f0afec3cd27be1ee0874360f6b7dbc018c308a53ba1",
     "research/supplementary_validation/s7/s7_resource_supervisor.py": "42a0caf14cad63ec54582f0acfec14eb9fd3e0ce197099a6bcec027fc13df08e",
     "research/supplementary_validation/s7/s7_task_zone_feasibility.py": "7d8dd27582d99f4b41f6d7173f3eae0001cf1f1b2b343a71813c9e42ec1eba14",
@@ -49,8 +49,8 @@
   },
   "atomic_checkpoint": "one hash-validated checkpoint per G0 with 60 policy-budget recommendations; response vectors one per station/action and seed/hash validated",
   "resource_supervisor": "S7 v2 external process-tree supervisor; 2-second heartbeat; cumulative wall and RSS caps; prior elapsed carried across stages",
-  "contract_sha256": "074fc130a5cbd0577a4e28a7feeb0decbbf08fdf0630674eb73a2217b2be8f6b",
+  "contract_sha256": "fe636b9c988c53dff5e9dae222b89ef84381a9413444652bb07f506e076128f9",
   "run_id": "s7-causalassembly-two-station-tasks-20261130-pilot-v2",
   "lock_role": "outcome_blind_feasibility_pilot",
-  "attempt_id": "pilot-attempt-02"
+  "attempt_id": "pilot-attempt-03"
 }
