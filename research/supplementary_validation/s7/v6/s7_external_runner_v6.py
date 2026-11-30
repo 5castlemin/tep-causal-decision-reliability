@@ -14,7 +14,7 @@ sys.path.insert(0, str(V4))
 
 from research.supplementary_validation.s7.v2 import s7_external_runner_v2 as base
 from research.supplementary_validation.s7.v4 import s7_external_runner_v4 as v4
-from research.supplementary_validation.s7.v5.s7_policy_acceleration_v6 import install_acceleration
+from research.supplementary_validation.s7.v6.s7_policy_acceleration_v6 import install_acceleration
 
 
 def run(argv=None):
@@ -53,3 +53,4 @@ def run(argv=None):
 
 if __name__ == "__main__":
     run()
+

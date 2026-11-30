@@ -5,6 +5,7 @@ import unittest
 
 from research.original_objective import policy_engine as pe
 from research.supplementary_validation.s7.v2 import s7_external_runner_v2 as base
+from research.supplementary_validation.s7.v6 import s7_external_runner_v6 as runner
 from research.supplementary_validation.s7.v6.s7_policy_acceleration_v6 import (
     install_acceleration,
     structural_sets_fast,
@@ -13,6 +14,9 @@ from research.within_task_repair_prioritization import s3_analysis as s3
 
 
 class S7PolicyAccelerationV6Tests(unittest.TestCase):
+    def test_v6_runner_imports_accelerator_from_v6_package(self):
+        self.assertTrue(callable(runner.run))
+
     def test_structural_sets_match_legacy_on_all_four_node_ordered_dags(self):
         nodes = ("A", "B", "C", "D")
         possible = tuple(combinations(nodes, 2))
@@ -101,4 +105,5 @@ class S7PolicyAccelerationV6Tests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
 

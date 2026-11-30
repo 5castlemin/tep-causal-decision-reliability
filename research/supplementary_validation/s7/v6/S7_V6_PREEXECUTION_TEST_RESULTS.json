@@ -4,10 +4,21 @@
   "python": "3.11.15",
   "checks": {
     "py_compile_v6_accelerator_and_runner": "PASS",
-    "combined_v5_and_v6_policy_exactness_tests": {"discovered": 7, "passed": 7, "failed": 0, "result": "PASS"},
+    "combined_v5_and_v6_policy_exactness_tests": {
+      "discovered": 8,
+      "passed": 8,
+      "failed": 0,
+      "result": "PASS"
+    },
     "g0_boundary_trajectory_cache_eviction": "PASS",
-    "inherited_v5_v4_station2_replay": {"rows": 180, "exact": 180, "mismatches": 0, "result": "PASS; no trajectory algorithm change in v6"},
-    "production_evaluator": "NOT_RUN_PREEXECUTION"
+    "inherited_v5_v4_station2_replay": {
+      "rows": 180,
+      "exact": 180,
+      "mismatches": 0,
+      "result": "PASS; no trajectory algorithm change in v6"
+    },
+    "production_evaluator": "NOT_RUN_PREEXECUTION",
+    "v6_runner_import_regression": "PASS after initial import-path failure; production attempt 01 ended before runner initialization"
   },
   "sealed_inputs": {
     "v4_archive_sha256": "a2a298ddd054c03fcf35fdb42548113d79ce50e81006792264a5d7da29388be9",
@@ -15,5 +26,10 @@
     "v4_training_numeric_sha256": "e49b9206b7ce93ac13340e5f6088f6a7f9f4d4fd4769e439e76e4d9022feb044",
     "v5_pilot_content_sha256": "912b8c7c1b4d3b8a20b3589a78dd7fc96df153239fe519a65b55527bb5ea2807"
   },
-  "resource_contract": {"cumulative_wall_seconds": 28800, "inherited_elapsed_seconds": 3938.188, "process_tree_rss_bytes": 4294967296, "parallel_sampling": 1}
+  "resource_contract": {
+    "cumulative_wall_seconds": 28800,
+    "inherited_elapsed_seconds": 3938.188,
+    "process_tree_rss_bytes": 4294967296,
+    "parallel_sampling": 1
+  }
 }
