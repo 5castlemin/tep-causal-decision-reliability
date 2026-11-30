@@ -7,7 +7,13 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from research.supplementary_validation.s7.v4.s7_external_runner_v4 import _bind_run_training
+import numpy as np
+import pandas as pd
+
+from research.supplementary_validation.s7.v4.s7_external_runner_v4 import (
+    _bind_run_training,
+    _lossless_training_csv_reader,
+)
 from research.supplementary_validation.s7.v2.s7_external_runner_v2 import sha
 from research.supplementary_validation.s7.v4 import s7_v4_resource_supervisor
 
@@ -100,6 +106,21 @@ class WindowsSupervisorPathTests(unittest.TestCase):
             with patch.object(sys, "argv", args), patch.object(psutil, "disk_usage", side_effect=checked_disk_usage):
                 s7_v4_resource_supervisor.main()
             self.assertEqual(len(observed), 2)
+
+
+class TrainingCsvPrecisionTests(unittest.TestCase):
+    def test_sealed_training_csv_round_trips_float64_exactly(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            train_path = root / "training.csv"
+            original = np.array([[0.00018245039143167474, 55682.339999999997],
+                                 [0.0036618326225535311, -0.0011107220010115485]], dtype=np.float64)
+            pd.DataFrame(original, columns=["X", "Y"]).to_csv(
+                train_path, index=False, lineterminator="\n", float_format="%.17g")
+            with _lossless_training_csv_reader(train_path):
+                restored = pd.read_csv(train_path).to_numpy(dtype=np.float64)
+            self.assertTrue(np.array_equal(original, restored))
+            self.assertEqual(original.tobytes(order="C"), restored.tobytes(order="C"))
 
 
 if __name__ == "__main__":

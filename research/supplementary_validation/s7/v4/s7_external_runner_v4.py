@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
 import hashlib
 import json
 import os
@@ -20,6 +21,28 @@ from research.supplementary_validation.s7.v2 import s7_external_runner_v2 as bas
 from research.supplementary_validation.s7.v4.drf_checkpoint_v4 import (
     _atomic_bytes, _sha_file, prepare_shared_generator_v4, runtime_fingerprint,
 )
+
+
+@contextmanager
+def _lossless_training_csv_reader(training_csv: Path):
+    """Use pandas' round-trip parser only for the sealed numeric training frame."""
+    original = base.pd.read_csv
+    target = training_csv.resolve()
+
+    def read_csv(path, *args, **kwargs):
+        try:
+            same_file = Path(path).resolve() == target
+        except (TypeError, OSError):
+            same_file = False
+        if same_file:
+            kwargs.setdefault("float_precision", "round_trip")
+        return original(path, *args, **kwargs)
+
+    base.pd.read_csv = read_csv
+    try:
+        yield
+    finally:
+        base.pd.read_csv = original
 
 
 def _source_identity(model, source, source_root: Path, lock: dict, fit_seed: int) -> dict:
@@ -193,9 +216,11 @@ def run(argv: list[str] | None = None) -> None:
     run_args.public_output = args.public_output
     run_args.lock_sha256 = args.lock_sha256
     if args.stage == "recommendation":
-        base.recommendation_stage(run_args, contract, lock)
+        with _lossless_training_csv_reader(args.private_root / "training.csv"):
+            base.recommendation_stage(run_args, contract, lock)
     else:
-        base.evaluation_stage(run_args, contract, lock)
+        with _lossless_training_csv_reader(args.private_root / "training.csv"):
+            base.evaluation_stage(run_args, contract, lock)
 
 
 if __name__ == "__main__":
