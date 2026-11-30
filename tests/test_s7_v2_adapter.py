@@ -1,6 +1,7 @@
 import itertools
 import hashlib
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -30,7 +31,7 @@ class S7V2AdapterTests(unittest.TestCase):
         runner.CONTRACT = ROOT / "research" / "supplementary_validation" / "s7" / "RESEARCH_S7_CONTRACT.json"
 
     def _sealed_recommendations(self):
-        c = {"g0_count": 1, "run_id": "fixture"}
+        c = {"g0_count": 1, "run_id": "fixture", "attempt_id": "fixture-attempt"}
         rows = [
             {"station": station, "g0_id": sid, "budget": budget, "policy_id": policy}
             for station, sid in (("Station2", 1), ("Station3", 2))
@@ -39,6 +40,7 @@ class S7V2AdapterTests(unittest.TestCase):
         ]
         obj = {
             "run_id": "fixture",
+            "attempt_id": "fixture-attempt",
             "contract_sha256": sha(runner.CONTRACT),
             "recommendations": rows,
             "recommendation_count": len(rows),
@@ -92,8 +94,8 @@ class S7V2AdapterTests(unittest.TestCase):
                 for budget in range(5):
                     for policy in POLICIES:
                         rows.append({"station": station, "g0_id": sid, "budget": budget, "policy_id": policy, "action": 2., "edit_count": 0, "unused_budget": budget})
-            c = {"g0_count": 1, "run_id": "fixture", "classification": "CONDITIONAL_EXTERNAL_FIXTURE", "fit_seed": 1, "training_rows": 8, "response_rows_per_action": 8, "bootstrap_replicates": 12, "bootstrap_seed": 7, "resource_limits": {}}
-            rec = {"run_id": c["run_id"], "classification": c["classification"], "contract_sha256": sha(contract), "training_sha256": sha(train_path), "training_numeric_sha256": numeric_hash, "training_rows": len(train), "node_count": len(Model.nodes), "task_settings": settings, "g0_graph_hashes": hashes, "recommendations": rows, "recommendation_count": len(rows), "outcomes_read": False}
+            c = {"g0_count": 1, "run_id": "fixture", "attempt_id": "fixture-attempt", "classification": "CONDITIONAL_EXTERNAL_FIXTURE", "fit_seed": 1, "training_rows": 8, "response_rows_per_action": 8, "bootstrap_replicates": 12, "bootstrap_seed": 7, "resource_limits": {}}
+            rec = {"run_id": c["run_id"], "attempt_id": c["attempt_id"], "classification": c["classification"], "contract_sha256": sha(contract), "training_sha256": sha(train_path), "training_numeric_sha256": numeric_hash, "training_rows": len(train), "node_count": len(Model.nodes), "task_settings": settings, "g0_graph_hashes": hashes, "recommendations": rows, "recommendation_count": len(rows), "outcomes_read": False}
             rec["content_sha256"] = sha_value(rec)
             rec_path = private / "recommendations.json"; rec_path.write_text(json.dumps(rec, sort_keys=True, indent=2) + "\n", encoding="utf-8")
             (private / "run_state.json").write_text(json.dumps({"status": "RECOMMENDATION_COMPLETE", "completed_g0": 2, "completed_recommendations": 120}), encoding="utf-8")
@@ -136,6 +138,13 @@ class S7V2AdapterTests(unittest.TestCase):
     def test_unresolved_pairs_are_not_sent_to_learner(self):
         state = pe.state([("Z", "A"), ("A", "Y")], unresolved=[("Q", "Z")])
         self.assertEqual(directed_edges_from_state(state), [("A", "Y"), ("Z", "A")])
+
+    def test_direct_script_import_adds_repository_root_outside_checkout_cwd(self):
+        script = V2 / "s7_external_runner_v2.py"
+        command = [sys.executable, "-c", "import runpy,sys; runpy.run_path(sys.argv[1],run_name='s7_import_check'); print(sys.path[0])", str(script)]
+        with tempfile.TemporaryDirectory() as td:
+            result = subprocess.run(command, cwd=td, check=True, capture_output=True, text=True)
+        self.assertEqual(Path(result.stdout.strip()).resolve(), ROOT.resolve())
 
     def test_actual_ridge_recommendation_uses_oriented_edges(self):
         rng = np.random.default_rng(19)

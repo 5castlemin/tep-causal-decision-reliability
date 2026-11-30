@@ -3,11 +3,12 @@ from __future__ import annotations
 import argparse, hashlib, json, math, os, subprocess, sys, time
 from pathlib import Path
 
+ROOT=Path(__file__).resolve().parents[4]
+sys.path.insert(0,str(ROOT))
 import networkx as nx
 import numpy as np
 import pandas as pd
 
-ROOT=Path(__file__).resolve().parents[4]
 HERE=Path(__file__).resolve().parent
 CONTRACT=HERE/'RESEARCH_S7_CONTRACT_V2.json'
 LOCK=HERE/'RESEARCH_S7_EXECUTION_LOCK_V2.json'
@@ -175,10 +176,10 @@ def recommendation_stage(a,c,lock):
  out=Path(a.private_root);new_root=not out.exists();out.mkdir(parents=True,exist_ok=True)
  state_path=out/'run_state.json';train_path=out/'training.csv';lock_digest=getattr(a,'lock_sha256','')
  if new_root:
-  write(state_path,{'schema':'S7_V2_PRIVATE_RUN_STATE_V1','run_id':c['run_id'],'contract_sha256':sha(CONTRACT),'lock_sha256':lock_digest,'execution_code_commit':lock['execution_code_commit'],'status':'INITIALIZING'})
+  write(state_path,{'schema':'S7_V2_PRIVATE_RUN_STATE_V1','run_id':c['run_id'],'attempt_id':c['attempt_id'],'contract_sha256':sha(CONTRACT),'lock_sha256':lock_digest,'execution_code_commit':lock['execution_code_commit'],'status':'INITIALIZING'})
  elif not state_path.exists():raise ValueError('existing private root lacks v2 run state; refusing implicit adoption')
  run_state=json.loads(state_path.read_text(encoding='utf-8'))
- if (run_state.get('run_id')!=c['run_id'] or run_state.get('contract_sha256')!=sha(CONTRACT) or run_state.get('lock_sha256')!=lock_digest):raise ValueError('existing private run state does not match this execution lock')
+ if (run_state.get('run_id')!=c['run_id'] or run_state.get('attempt_id')!=c['attempt_id'] or run_state.get('contract_sha256')!=sha(CONTRACT) or run_state.get('lock_sha256')!=lock_digest):raise ValueError('existing private run state does not match this execution lock')
  if train_path.exists():
   if run_state.get('status') in ('TRAINING_COMPLETE','RECOMMENDATION_PARTIAL','RECOMMENDATION_COMPLETE'):
    train=pd.read_csv(train_path);fitsecs=float(run_state.get('fit_seconds',0.0))
@@ -224,7 +225,7 @@ def recommendation_stage(a,c,lock):
    grec,g0=make_g0(pe,truth,nodes,x,y,station,sid,master);g0h=graph_hash(pe,g0);cpath=checkpoints/f'{station}_{sid}.json'
    if cpath.exists():
     unit=json.loads(cpath.read_text(encoding='utf-8'))
-    if unit.get('content_sha256')!=sha_value(unit) or (unit.get('run_id'),unit.get('contract_sha256'),unit.get('lock_sha256'),unit.get('execution_code_commit'),unit.get('training_sha256'),unit.get('station'),unit.get('g0_id'),unit.get('master_seed'),unit.get('g0_graph_sha256'))!=(c['run_id'],sha(CONTRACT),lock_digest,lock['execution_code_commit'],trainhash,station,sid,master,g0h):raise ValueError(f'invalid or mismatched durable checkpoint: {cpath.name}')
+    if unit.get('content_sha256')!=sha_value(unit) or (unit.get('run_id'),unit.get('attempt_id'),unit.get('contract_sha256'),unit.get('lock_sha256'),unit.get('execution_code_commit'),unit.get('training_sha256'),unit.get('station'),unit.get('g0_id'),unit.get('master_seed'),unit.get('g0_graph_sha256'))!=(c['run_id'],c['attempt_id'],sha(CONTRACT),lock_digest,lock['execution_code_commit'],trainhash,station,sid,master,g0h):raise ValueError(f'invalid or mismatched durable checkpoint: {cpath.name}')
     if len(unit.get('recommendations',[]))!=len(POLICIES)*5:raise ValueError(f'incomplete unit checkpoint: {cpath.name}')
    else:
     cand=[e for e in pe.candidates(truth,g0,x,y,cfg) if e.metric=='M4'];legal=sum(pe.dag(pe.apply(g0,e)) for e in cand)
@@ -250,7 +251,7 @@ def recommendation_stage(a,c,lock):
       if key not in learner_cache:learner_cache[key]=selected_action(train,nodes,graph,x,y,t['actions'],t['target'],t['scale'])
       action=learner_cache[key]
      unit_recs.append({'station':station,'g0_id':sid,'budget':b,'policy_id':pid,'g0_sha256':g0h,'recommended_graph_sha256':gh,'action':action,'edit_count':cost,'unused_budget':unused})
-    unit={'schema':'S7_V2_G0_CHECKPOINT_V1','run_id':c['run_id'],'contract_sha256':sha(CONTRACT),'lock_sha256':lock_digest,'execution_code_commit':lock['execution_code_commit'],'training_sha256':trainhash,'station':station,'g0_id':sid,'master_seed':master,'g0_graph_sha256':g0h,'g0_record':g0row,'recommendations':unit_recs};unit['content_sha256']=sha_value(unit)
+    unit={'schema':'S7_V2_G0_CHECKPOINT_V1','run_id':c['run_id'],'attempt_id':c['attempt_id'],'contract_sha256':sha(CONTRACT),'lock_sha256':lock_digest,'execution_code_commit':lock['execution_code_commit'],'training_sha256':trainhash,'station':station,'g0_id':sid,'master_seed':master,'g0_graph_sha256':g0h,'g0_record':g0row,'recommendations':unit_recs};unit['content_sha256']=sha_value(unit)
     tmp=cpath.with_suffix('.tmp')
     with tmp.open('xb') as stream:stream.write(json.dumps(unit,sort_keys=True,separators=(',',':'),allow_nan=False).encode()+b'\n')
     os.rename(tmp,cpath)
@@ -262,7 +263,7 @@ def recommendation_stage(a,c,lock):
  expected=len(TASKS)*c['g0_count']*5*len(POLICIES)
  if len(recs)!=expected or len({(r['station'],r['g0_id'],r['budget'],r['policy_id']) for r in recs})!=expected:raise ValueError('S7 recommendation grid incomplete or duplicated')
  recs.sort(key=lambda r:(r['station'],r['g0_id'],r['budget'],POLICIES.index(r['policy_id'])))
- obj={'schema':'S7_V2_SEALED_RECOMMENDATION_MANIFEST_V1','run_id':c['run_id'],'classification':c['classification'],'contract_sha256':sha(CONTRACT),'training_sha256':trainhash,'training_numeric_sha256':trainnum,'training_rows':len(train),'node_count':len(nodes),'full_graph_edges':model.graph.number_of_edges(),'task_settings':y_tasks,'g0_graph_hashes':g0hashes,'recommendations':recs,'recommendation_count':len(recs),'outcomes_read':False}
+ obj={'schema':'S7_V2_SEALED_RECOMMENDATION_MANIFEST_V1','run_id':c['run_id'],'attempt_id':c['attempt_id'],'classification':c['classification'],'contract_sha256':sha(CONTRACT),'training_sha256':trainhash,'training_numeric_sha256':trainnum,'training_rows':len(train),'node_count':len(nodes),'full_graph_edges':model.graph.number_of_edges(),'task_settings':y_tasks,'g0_graph_hashes':g0hashes,'recommendations':recs,'recommendation_count':len(recs),'outcomes_read':False}
  digest=hashlib.sha256(canon(obj)).hexdigest();obj['content_sha256']=digest;write_or_verify(out/'recommendations.json',obj)
  write_or_verify(out/'generation_manifest.json',{'fit_seconds':fitsecs,'source_commit':SOURCE_COMMIT,'source_hashes':lock['source_sha256'],'full_nodes':nodes,'full_graph_edges':model.graph.number_of_edges(),'task_selection_diagnostics':task_selection,'training_csv_sha256':trainhash,'training_numeric_sha256':trainnum,'recommendation_sha256':sha(out/'recommendations.json'),'g0_count_per_station':c['g0_count'],'policy_budget_rows':len(recs),'policies':list(POLICIES),'g0_records':g0_public,'recommendations_sealed_before_sampling':True})
  run_state.update({'status':'RECOMMENDATION_COMPLETE','completed_g0':len(g0_public),'completed_recommendations':len(recs),'recommendation_sha256':sha(out/'recommendations.json')})
@@ -284,8 +285,8 @@ def evaluation_stage(a,c,lock):
  evaldir=out/'response_vectors';evaldir.mkdir(parents=True,exist_ok=True); losses={};action_meta={}
  response_state_path=evaldir/'response_progress.json'
  if response_state_path.exists():response_state=json.loads(response_state_path.read_text(encoding='utf-8'))
- else:response_state={'schema':'S7_V2_RESPONSE_PROGRESS_V1','run_id':c['run_id'],'recommendation_sha256':sha(recpath),'completed':{}}
- if response_state.get('run_id')!=c['run_id'] or response_state.get('recommendation_sha256')!=sha(recpath):raise ValueError('response checkpoint does not match sealed recommendation')
+ else:response_state={'schema':'S7_V2_RESPONSE_PROGRESS_V1','run_id':c['run_id'],'attempt_id':c['attempt_id'],'recommendation_sha256':sha(recpath),'completed':{}}
+ if response_state.get('run_id')!=c['run_id'] or response_state.get('attempt_id')!=c['attempt_id'] or response_state.get('recommendation_sha256')!=sha(recpath):raise ValueError('response checkpoint does not match sealed recommendation')
  for station,t in rec['task_settings'].items():
   for ai,action in enumerate(t['actions']):
    seed=int.from_bytes(hashlib.sha256(f"{c['seed_namespace']}|response|{station}|{ai}".encode()).digest()[:4],'big')
@@ -347,7 +348,7 @@ def validate_sealed_recommendations(rec,state,c):
  if state.get('status')!='RECOMMENDATION_COMPLETE' or state.get('completed_g0')!=expected_g0 or state.get('completed_recommendations')!=expected_recs:raise ValueError('evaluation is blocked until the complete recommendation grid is durably sealed')
  if rec.get('content_sha256')!=sha_value(rec):raise ValueError('sealed recommendation digest mismatch')
  if rec.get('content_sha256')!=hashlib.sha256(canon({k:v for k,v in rec.items() if k!='content_sha256'})).hexdigest() or rec.get('outcomes_read') is not False:raise ValueError('recommendation content seal invalid')
- if rec.get('recommendation_count')!=expected_recs or len(rec.get('g0_graph_hashes',{}))!=expected_g0 or rec.get('run_id')!=c['run_id'] or rec.get('contract_sha256')!=sha(CONTRACT):raise ValueError('sealed recommendation dimensions or contract mismatch')
+ if rec.get('recommendation_count')!=expected_recs or len(rec.get('g0_graph_hashes',{}))!=expected_g0 or rec.get('run_id')!=c['run_id'] or rec.get('attempt_id')!=c['attempt_id'] or rec.get('contract_sha256')!=sha(CONTRACT):raise ValueError('sealed recommendation dimensions or contract mismatch')
  keys=[(r.get('station'),r.get('g0_id'),r.get('budget'),r.get('policy_id')) for r in rec['recommendations']]
  if len(keys)!=expected_recs or len(set(keys))!=expected_recs or any(r.get('policy_id') not in POLICIES or r.get('budget') not in range(5) for r in rec['recommendations']):raise ValueError('sealed recommendation grid contains duplicates or invalid keys')
  return expected_g0,expected_recs

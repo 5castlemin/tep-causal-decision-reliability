@@ -1,0 +1,22 @@
+{
+  "schema": "S7_V2_GATE1_ATTEMPT_HISTORY_V1",
+  "attempts": [
+    {
+      "run_id": "s7-causalassembly-two-station-tasks-20261130-pilot-v2",
+      "attempt_id": "pilot-attempt-01",
+      "classification": "PREFLIGHT_FAILURE_NO_SCIENTIFIC_UNITS",
+      "completed_g0": 0,
+      "completed_recommendations": 0,
+      "intervention_response_rows": 0,
+      "elapsed_seconds": 2.030999999959022,
+      "peak_sampled_process_tree_rss_bytes": 4370432,
+      "exit_code": 1,
+      "stop_reason": null,
+      "failure": "ModuleNotFoundError: No module named research; failed before fit_model and before recommendation_stage output creation",
+      "private_resource_report_sha256": "5669d818608b005141ad69eae44a452b0874e315687506d2b446747cb33945ab",
+      "private_artifact_location": "same-device private run archive; exact path retained outside public repository"
+    }
+  ],
+  "next_locked_pilot_attempt_id": "pilot-attempt-02",
+  "policy": "Preserve attempt 01 record; never reuse its run root; no seed or design replacement."
+}

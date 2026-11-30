@@ -1,6 +1,6 @@
 # Research 3.3 (legacy S7) v2 Technical Audit
 
-**Status: GATE_0_IMPLEMENTED_AWAITING_LOCKED_CI.** No production G0, DRF training frame, recommendation cohort, intervention response, or outcome evaluation was generated in this audit.
+**Status: GATE_0_REVISION_REQUIRED_AFTER_PILOT_PREFLIGHT_FAILURE.** Commit `1c2d63a` passed GitHub Actions run #442, but the first isolated pilot attempt exposed a Python script-import path defect before the DRF fit. The fix is in the current revision and needs fresh exact-HEAD CI before the pilot can resume. No pilot G0, training frame, recommendation, intervention response, or outcome evaluation was generated.
 
 ## Corrections and exactness
 
@@ -25,4 +25,6 @@ The v2 focused suite and old task-zone suite passed (9 tests at the last full fo
 Previously reported full-graph feasibility times of 0.7613 seconds and 1.474 seconds remain measurements with different reported scopes and are not reconciled here. The current v2 comparison took about 0.36 seconds across the two task calculations in this local run; it does not represent end-to-end recommendation runtime.
 
 The frozen v1 runner's historical execution ended with 0 persisted G0 and 0 recommendations; its final cap/exit telemetry was unavailable. V2 is a corrected execution, not a continuation or exact recovery of that unpersisted run. The causalAssembly graph remains one shared DGP for two task strata, not two independent manufacturing environments.
+
+The first v2 pilot process failed before entering `recommendation_stage`: direct script execution had not put the repository root on `sys.path`, so importing the repository's `research` package failed. The supervisor recorded 2.03 seconds, 0 completed G0, 0 recommendations, 4,370,432 bytes peak sampled RSS, and exit code 1; this was not a cap stop. The private resource report is retained externally and its SHA-256 is recorded in `S7_V2_GATE1_ATTEMPT_HISTORY.json`. The correction explicitly adds the repository root to the runner import path. The failed attempt's run directory will not be reused.
 

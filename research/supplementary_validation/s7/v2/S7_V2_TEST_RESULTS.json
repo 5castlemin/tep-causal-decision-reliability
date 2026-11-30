@@ -1,6 +1,6 @@
 {
   "schema": "S7_V2_TEST_RESULTS_V1",
-  "status": "GATE_0_AWAITING_LOCKED_CI",
+  "status": "GATE_0_CODE_FIX_REQUIRES_NEW_CI",
   "v2_focused_tests": {
     "tests": 6,
     "passed": 6,
@@ -48,5 +48,29 @@
   "ridge_direction_regression": "PASS_ACTUAL_FIT_AND_RECOMMENDATION",
   "end_to_end_fixture": "PASS_RECOMMENDATION_SEAL_EVALUATION_AGGREGATE_BOOTSTRAP_CSV",
   "pilot_or_production_units_generated": 0,
-  "notes": "Remote CI on a clean Linux checkout is still required. The full test suite local failure is reported and is not treated as a scientific failure."
+  "notes": "Remote CI on a clean Linux checkout is still required. The full test suite local failure is reported and is not treated as a scientific failure.",
+  "latest_full_focused_tests": {
+    "tests": 10,
+    "passed": 10,
+    "failed": 0,
+    "command": "Python 3.11.15 venv: python -m unittest tests.test_s7_v2_adapter tests.test_s7_task_zone_fast -v"
+  },
+  "github_ci_previous_locked_revision": {
+    "run_id": 46376126883,
+    "run_number": 442,
+    "head_sha": "1c2d63ae002e6cd44e992a00f3a03b833ff11236",
+    "conclusion": "success",
+    "superseded_for_current_revision_by_pilot_import_path_fix": true
+  },
+  "pilot_attempt_01": {
+    "status": "FAILED_BEFORE_FITTING_OR_GENERATION",
+    "completed_g0": 0,
+    "completed_recommendations": 0,
+    "intervention_rows": 0,
+    "elapsed_seconds": 2.030999999959022,
+    "peak_sampled_process_tree_rss_bytes": 4370432,
+    "exit_code": 1,
+    "reason": "runner script did not add repository root to sys.path before importing the research package",
+    "production_or_pilot_scientific_units_generated": 0
+  }
 }
