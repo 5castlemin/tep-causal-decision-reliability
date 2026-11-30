@@ -1,0 +1,20 @@
+{
+  "schema": "S7_V4_PREEXECUTION_TEST_RESULTS_V1",
+  "technical_runtime_fixture": "research/supplementary_validation/s7/v4/S7_DRF_CHECKPOINT_RUNTIME_V4.json",
+  "focused_tests": {
+    "discovered": 23,
+    "passed": 23,
+    "failed": 0,
+    "suite": [
+      "tests.test_s7_drf_checkpoint_v4",
+      "tests.test_s7_external_runner_v4",
+      "tests.test_s7_drf_checkpoint_v3",
+      "tests.test_s7_v2_adapter",
+      "tests.test_s7_task_zone_fast"
+    ]
+  },
+  "python_compile": "PASS",
+  "git_diff_check": "PASS",
+  "study_g0_or_recommendations": "NOT_RUN",
+  "intervention_evaluator": "NOT_RUN"
+}

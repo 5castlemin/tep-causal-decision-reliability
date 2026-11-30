@@ -1,0 +1,74 @@
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from research.supplementary_validation.s7.v4.s7_external_runner_v4 import _bind_run_training
+from research.supplementary_validation.s7.v2.s7_external_runner_v2 import sha
+
+
+class SharedGeneratorBindingTests(unittest.TestCase):
+    def test_pilot_and_production_roots_receive_same_sealed_training_frame(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            generator = root / "generator"
+            (generator / "fitted_nodes").mkdir(parents=True)
+            training = generator / "training.csv"
+            training.write_bytes(b"X,Y\n1.0,2.0\n")
+            fit_manifest = generator / "fitted_nodes/fit_manifest.json"
+            fit_manifest.write_text(json.dumps({"node_records": [{"elapsed_seconds": 3.0}], "status": "COMPLETE"}))
+            generation = {
+                "fit_manifest_sha256": sha(fit_manifest),
+                "training_csv_sha256": sha(training),
+                "training_numeric_sha256": "a" * 64,
+                "model_archive_sha256": "b" * 64,
+                "node_order": ["X", "Y"], "training_rows": 1,
+            }
+            (generator / "generation_manifest.json").write_text(json.dumps(generation))
+            lock_path = root / "lock.json"
+            contract_path = root / "contract.json"
+            lock = {"execution_code_commit": "code-sha"}
+            lock_path.write_text(json.dumps(lock))
+            contract_path.write_text("{}")
+            contract = {"run_id": "pilot", "attempt_id": "pilot-01"}
+
+            pilot_root = root / "pilot"
+            _bind_run_training(generator, pilot_root, contract, lock, lock_path, contract_path)
+            self.assertEqual(sha(pilot_root / "training.csv"), sha(training))
+
+            production_contract = {"run_id": "production", "attempt_id": "production-01"}
+            production_root = root / "production"
+            _bind_run_training(generator, production_root, production_contract, lock, lock_path, contract_path)
+            self.assertEqual(sha(production_root / "training.csv"), sha(training))
+            self.assertEqual(sha(pilot_root / "training.csv"), sha(production_root / "training.csv"))
+            self.assertEqual(json.loads((pilot_root / "run_state.json").read_text())["model_archive_sha256"],
+                             generation["model_archive_sha256"])
+
+    def test_existing_run_training_corruption_is_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            generator = root / "generator"
+            (generator / "fitted_nodes").mkdir(parents=True)
+            training = generator / "training.csv"
+            training.write_bytes(b"X,Y\n1.0,2.0\n")
+            fit_manifest = generator / "fitted_nodes/fit_manifest.json"
+            fit_manifest.write_text(json.dumps({"node_records": [], "status": "COMPLETE"}))
+            generation = {"fit_manifest_sha256": sha(fit_manifest), "training_csv_sha256": sha(training),
+                          "training_numeric_sha256": "a" * 64, "model_archive_sha256": "b" * 64,
+                          "node_order": ["X", "Y"], "training_rows": 1}
+            (generator / "generation_manifest.json").write_text(json.dumps(generation))
+            lock_path, contract_path = root / "lock.json", root / "contract.json"
+            lock_path.write_text("{}")
+            contract_path.write_text("{}")
+            run_root = root / "run"
+            contract = {"run_id": "run", "attempt_id": "attempt"}
+            _bind_run_training(generator, run_root, contract, {"execution_code_commit": "code-sha"}, lock_path, contract_path)
+            (run_root / "training.csv").write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "differs from sealed"):
+                _bind_run_training(generator, run_root, contract, {"execution_code_commit": "code-sha"}, lock_path, contract_path)
+
+
+if __name__ == "__main__":
+    unittest.main()
