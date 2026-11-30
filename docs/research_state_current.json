@@ -671,6 +671,17 @@
       "next_action": "No production or evaluator under the current gated execution: Gate 1 did not pass within the locked pilot cap. Preserve as RESEARCH_3_3_PREFLIGHT_BLOCKED; any future attempt requires a separately reviewed execution plan and must not reuse this attempt.",
       "acceptance": "Gate 0 passed; Gate 1 failed feasibility within fixed cap. No external outcome evidence; production not run.",
       "depends_on": []
+    },
+    {
+      "id": "S7-DRF-V3",
+      "title": "Research 3.3 DRF recovery implementation",
+      "status": "PARTIAL",
+      "evidence": "research/supplementary_validation/s7/v3/S7_DRF_RECOVERY_AUDIT.md; S7_DRF_RECOVERY_PLAN.md; S7_DRF_CHECKPOINT_TEST_RESULTS.json; 4 dedicated unit tests and 15 focused S7 tests passed; pinned three-node RDS checkpoint/resume fixture passed with exact RNG-continuity and shared-cache checks; full-line feasibility not established.",
+      "next_action": "Review v3 runner integration and proposed staged resource contract; require explicit approval before another pilot. Do not run production.",
+      "acceptance": "Full 98-node DRF checkpoint/reload identity and runtime/RSS qualification under existing 4 GiB cap; separately locked and approved pilot before production.",
+      "depends_on": [
+        "S7-V2-01"
+      ]
     }
   ],
   "priority_order": [

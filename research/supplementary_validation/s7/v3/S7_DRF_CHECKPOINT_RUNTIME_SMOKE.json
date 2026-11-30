@@ -1,0 +1,37 @@
+{
+  "classification": "technical three-node fixture; not a study cohort or S7 pilot",
+  "conditional_drf_fit_parameters": {
+    "min_node_size": 15,
+    "num_trees": 2000,
+    "splitting_rule": "FourierMMD"
+  },
+  "conditional_nodes_tested": [
+    "Dev_Y",
+    "Dev_Z"
+  ],
+  "fixture_conditional_node_fit_seconds": [
+    9.141501599922776,
+    11.222301499918103
+  ],
+  "fixture_conditional_node_rss_after_fit_bytes": [
+    505888768,
+    505962496
+  ],
+  "fixture_rows_reused_from_existing_public_source": 128,
+  "interrupted_after_node": "Dev_Y (conditional DRF fitted)",
+  "interrupted_after_root_then_resumed": true,
+  "node_order": [
+    "Dev_X",
+    "Dev_Y",
+    "Dev_Z"
+  ],
+  "nodes": 3,
+  "rds_loaded_conditional_sampling_exact_match": true,
+  "recommendations_or_intervention_evaluator": "NOT_RUN",
+  "schema": "S7_DRF_CHECKPOINT_RUNTIME_SMOKE_V1",
+  "shared_stage_drf_refits_on_reload": false,
+  "shared_training_frame_reload_hash_match": true,
+  "source_commit": "8da3729e6383f0e1cbe7740bb6ab7ac4977ac7f9",
+  "status": "PASS",
+  "training_sample_exact_match": true
+}

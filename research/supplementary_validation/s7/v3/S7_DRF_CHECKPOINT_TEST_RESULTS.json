@@ -1,0 +1,79 @@
+{
+  "issues_found_and_corrected_during_implementation": [
+    "R saveRDS/readRDS calls require the pinned causalAssembly rpy2 conversion context because the returned fit wrapper contains converted NumPy arrays.",
+    "Training CSV verification uses 17-significant-digit output, round-trip float parsing, and exact numeric equality; hashes were not relaxed.",
+    "The runtime fixture validates resumed R RNG continuity between conditional fits and uses dependency injection for isolated unit tests."
+  ],
+  "not_run": [
+    "full 98-node fit and node-count resume",
+    "4 GiB full-line peak-memory qualification",
+    "S7 six-G0 pilot",
+    "400-G0 production recommendations",
+    "recommendation seal",
+    "50,000 intervention response rows",
+    "10,000 bootstrap replicates"
+  ],
+  "production_authorization": "NOT_GRANTED_BY_THIS_TECHNICAL_RECOVERY_STEP",
+  "runtime_fixture": {
+    "G0": 0,
+    "bootstrap": 0,
+    "classification": "technical three-node fixture; not a study cohort or S7 pilot",
+    "conditional_RDS_restore_sample_exact_match": true,
+    "conditional_drf_fit_calls_across_continuous_resume_and_shared_stage_paths": 6,
+    "conditional_node_fit_seconds": [
+      9.141501599922776,
+      11.222301499918103
+    ],
+    "conditional_nodes_tested": [
+      "Dev_Y",
+      "Dev_Z"
+    ],
+    "continuous_and_interrupted_resumed_training_sample_exact_match": true,
+    "evaluator_invoked": false,
+    "existing_public_source_rows_reused": 128,
+    "fit_parameters": {
+      "min_node_size": 15,
+      "num_trees": 2000,
+      "splitting_rule": "FourierMMD"
+    },
+    "interrupted_after": "Dev_Y (conditional DRF fitted)",
+    "intervention_response_rows": 0,
+    "node_order": [
+      "Dev_X",
+      "Dev_Y",
+      "Dev_Z"
+    ],
+    "nodes": 3,
+    "process_tree_rss_sampled_after_each_conditional_fit_bytes": [
+      505888768,
+      505962496
+    ],
+    "recommendations": 0,
+    "second_stage_additional_DRF_fit_calls": 0,
+    "second_stage_same_training_csv_hash_and_values": true,
+    "source_commit": "8da3729e6383f0e1cbe7740bb6ab7ac4977ac7f9",
+    "status": "PASS",
+    "technical_fixture_training_rows": 32,
+    "training_sample_rows": 32
+  },
+  "runtime_fixture_public_result_sha256": "6f744f46d07f3c277138000986b42e4653d517bd3974c228c493a7019160d976",
+  "schema": "S7_DRF_CHECKPOINT_TEST_RESULTS_V1",
+  "status": "SMALL_FIXTURE_PASS_FULL_LINE_FEASIBILITY_NOT_ESTABLISHED",
+  "unit_tests": {
+    "command": "python -X utf8 -m unittest tests.test_s7_drf_checkpoint_v3 -v",
+    "coverage": [
+      "ordered node metadata and locked fit parameters",
+      "interruption after a durable node and restoration of the saved R RNG position",
+      "model artifact hash validation, reload without refit, and changed training-input rejection",
+      "R RNG continuity after one completed conditional DRF before fitting the next conditional node"
+    ],
+    "failed": 0,
+    "focused_s7_suite_passed": 15,
+    "focused_s7_suite_tests": 15,
+    "passed": 4,
+    "tests": 4
+  },
+  "warnings": [
+    "Windows R emitted existing sh/ABI/locale warnings; the final fixture process exited successfully."
+  ]
+}
