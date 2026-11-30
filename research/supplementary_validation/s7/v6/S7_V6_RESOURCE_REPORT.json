@@ -1,0 +1,36 @@
+{
+  "schema": "S7_V6_FINAL_RESOURCE_REPORT_V1",
+  "run_id": "s7-causalassembly-two-station-tasks-20261201-v6",
+  "attempt_id": "production-attempt-02",
+  "inherited_cumulative_seconds_before_attempt": 6740.204,
+  "evaluation_stage_started_at_utc": "2026-11-30T16:32:27.850385+00:00",
+  "supervisor_last_durable_heartbeat_at_utc": "2026-11-30T17:33:00.906572+00:00",
+  "supervisor_exception": "PermissionError replacing supervisor_heartbeat.json; child runner continued independently",
+  "last_runner_output_mtime_utc": "2026-11-30T19:14:00+00:00",
+  "evaluation_elapsed_seconds_estimated": 9692.15,
+  "cumulative_elapsed_seconds_estimated": 16432.354,
+  "cumulative_wall_cap_seconds": 28800,
+  "cumulative_cap_status": "ESTIMATED_BELOW_CAP",
+  "rss_cap_bytes": 4294967296,
+  "supervisor_peak_process_tree_rss_bytes_before_exception": 1008361472,
+  "manually_observed_process_rss_after_exception_bytes_range": [834174976, 988966912],
+  "final_peak_rss_status": "NO_BREACH_OBSERVED_BUT_FINAL_PEAK_TELEMETRY_UNVERIFIED",
+  "intervention_response_vectors_completed": 10,
+  "intervention_response_vectors_planned": 10,
+  "intervention_response_rows_completed": 50000,
+  "bootstrap_replicates_per_analysis": 10000,
+  "runner_exit_observed": true,
+  "runner_exit_code": "not captured after supervisor process exited",
+  "result_tables_present": [
+    "environment_policy_budget_aggregates.csv",
+    "environment_paired_contrasts.csv",
+    "environment_uncertainty.csv",
+    "environment_opportunity_summary.csv",
+    "execution_manifest.json"
+  ],
+  "limitations": [
+    "Supervisor stopped writing heartbeat/resource ledger after its atomic replace PermissionError.",
+    "Later process RSS was sampled manually, not continuously; complete peak RSS and exact runner exit code are unavailable.",
+    "Cumulative total uses the last output file modification time as the stage end and is therefore an estimate."
+  ]
+}
