@@ -1,11 +1,11 @@
 {
   "schema": "S7_V2_EXECUTION_LOCK_V1",
-  "execution_code_commit": "eb0d2d42e2d51123ca18a9aee48bea2fd2efbbbc",
+  "execution_code_commit": "d6e341e3a656b937a167442b6b1c5a9fe0bdb583",
   "code_sha256": {
-    "research/supplementary_validation/s7/v2/s7_external_runner_v2.py": "7bdf28922dda49ed287a66f50a517af65d09c28c6903840fdca71db2fec4fdae",
+    "research/supplementary_validation/s7/v2/s7_external_runner_v2.py": "287a2974f94ce83275944c68f9d93bc1f5c361be7bc449e0b14ae4eb2e002885",
     "research/supplementary_validation/s7/v2/task_zone_v2.py": "837a50876138a31afe3812a999fbfc85efb8618c94d50d9b9a8b98a09ea37ec6",
     "research/supplementary_validation/s7/v2/s7_v2_resource_supervisor.py": "19bbedb24bc91019858ea50096b8522bc8b357ea2b50f445a8d08e718414c77c",
-    "tests/test_s7_v2_adapter.py": "7abdd0922d18b3a2133080452ba98ff0a4f7de1fa01e82417df7c8384f3aed6a",
+    "tests/test_s7_v2_adapter.py": "32dd5a345b5779c86b53b8b45e72382a7836705d9551fa71836890d64533cb53",
     "research/supplementary_validation/s7/s7_external_runner.py": "a17b8ceafe618a3b60858f0afec3cd27be1ee0874360f6b7dbc018c308a53ba1",
     "research/supplementary_validation/s7/s7_resource_supervisor.py": "42a0caf14cad63ec54582f0acfec14eb9fd3e0ce197099a6bcec027fc13df08e",
     "research/supplementary_validation/s7/s7_task_zone_feasibility.py": "7d8dd27582d99f4b41f6d7173f3eae0001cf1f1b2b343a71813c9e42ec1eba14",
@@ -49,7 +49,8 @@
   },
   "atomic_checkpoint": "one hash-validated checkpoint per G0 with 60 policy-budget recommendations; response vectors one per station/action and seed/hash validated",
   "resource_supervisor": "S7 v2 external process-tree supervisor; 2-second heartbeat; cumulative wall and RSS caps; prior elapsed carried across stages",
-  "contract_sha256": "d69141fec6be83462cdbb57dd9ffc8f14b3d360da06d8ab34b992d229fb355cf",
+  "contract_sha256": "374bf34096f56651344d50ab6f6feb82feed2f61a2639ee1a765adfe66b34909",
   "run_id": "s7-causalassembly-two-station-tasks-20261130-v2",
-  "lock_role": "production"
+  "lock_role": "production",
+  "attempt_id": "production-attempt-01"
 }
