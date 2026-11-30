@@ -29,8 +29,37 @@
       "stop_reason": null,
       "failure": "Supervisor created the new private root before runner startup, causing the runner to reject the empty root as an unrecognized prior run; failed before model fitting and before any scientific unit.",
       "private_artifact_location": "same-device private run archive; attempt root and resource report retained"
+    },
+    {
+      "run_id": "s7-causalassembly-two-station-tasks-20261130-pilot-v2",
+      "attempt_id": "pilot-attempt-03",
+      "classification": "PREFLIGHT_RESOURCE_CAP_NO_SCIENTIFIC_UNITS",
+      "completed_g0": 0,
+      "completed_recommendations": 0,
+      "intervention_response_rows": 0,
+      "planned_g0": 6,
+      "planned_recommendations": 360,
+      "elapsed_seconds": 900.4849999998696,
+      "peak_observed_process_tree_rss_bytes": 3673559040,
+      "configured_wall_cap_seconds": 900,
+      "configured_aggregate_process_tree_rss_cap_bytes": 4294967296,
+      "exit_code": 15,
+      "stop_reason": "CUMULATIVE_WALL_CAP",
+      "last_durable_stage": "recommendation",
+      "last_durable_run_status": "INITIALIZING",
+      "training_artifact_created": false,
+      "recommendation_seal_created": false,
+      "intervention_evaluator_invoked": false,
+      "remaining_process_tree_pids_at_exit": [],
+      "private_evidence": {
+        "resource_report_sha256": "b82ba20763501b99cc9d6b9f59bd55b637f7f8c6d9fa3754acdd39a2abf1bbd9",
+        "run_state_sha256": "fa36570905ad37d1d3853e5e24e43d6241fc6bc9002e8124ac4317e63679bfaa",
+        "supervisor_heartbeat_sha256": "4de9d2e10ae7abad087c414dfec7f15188e4c68c25d9a8a5b0917513f0cd97dc",
+        "location": "same-device private archive; pilot-v2-attempt-03"
+      },
+      "failure": "DRF fitting remained in INITIALIZING for the full pilot wall cap. No training frame, G0, recommendation, or intervention response was persisted."
     }
   ],
-  "next_locked_pilot_attempt_id": "pilot-attempt-03",
-  "policy": "Preserve attempt 01 record; never reuse its run root; no seed or design replacement."
+  "next_locked_pilot_attempt_id": null,
+  "policy": "Retain all attempts; do not change the locked design, seed namespace, or resource cap. Gate 1 did not pass; production and evaluation are not authorized by the gated protocol."
 }

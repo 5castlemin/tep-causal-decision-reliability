@@ -1,0 +1,49 @@
+{
+  "schema": "S7_V2_RUNTIME_PROFILE_V1",
+  "status": "GATE1_NOT_PASSED_PREFLIGHT_BLOCKED",
+  "gate0": {"status": "PASS", "focused_s7_tests": "8/8", "exact_head_ci_run": 46378648075, "exact_head_ci_conclusion": "success"},
+  "pilot_attempt_03": {
+    "planned_g0": 6,
+    "completed_g0": 0,
+    "planned_recommendations": 360,
+    "completed_recommendations": 0,
+    "intervention_response_rows": 0,
+    "evaluator_invoked": false,
+    "training_frame_persisted": false,
+    "recommendation_seal_created": false,
+    "elapsed_seconds": 900.4849999998696,
+    "configured_wall_cap_seconds": 900,
+    "peak_observed_process_tree_rss_bytes": 3673559040,
+    "configured_aggregate_process_tree_rss_cap_bytes": 4294967296,
+    "exit_code": 15,
+    "stop_reason": "CUMULATIVE_WALL_CAP",
+    "last_stage": "recommendation",
+    "last_status": "INITIALIZING",
+    "remaining_process_tree_pids": [],
+    "drf_fit_seconds": null,
+    "training_generation_seconds": null,
+    "task_zone_seconds": null,
+    "g0_generation_seconds": null,
+    "recommendation_throughput_per_g0": null,
+    "bootstrap_seconds": null,
+    "cpu_time_seconds": null,
+    "unmeasured_reason": "DRF initialization did not finish; no scientific units completed."
+  },
+  "production": {
+    "planned_g0": 400,
+    "completed_g0": 0,
+    "planned_recommendations": 24000,
+    "completed_recommendations": 0,
+    "planned_intervention_response_rows": 50000,
+    "completed_intervention_response_rows": 0,
+    "planned_bootstrap_replicates": 10000,
+    "completed_bootstrap_replicates": 0,
+    "started": false
+  },
+  "private_evidence_sha256": {
+    "resource_report": "b82ba20763501b99cc9d6b9f59bd55b637f7f8c6d9fa3754acdd39a2abf1bbd9",
+    "run_state": "fa36570905ad37d1d3853e5e24e43d6241fc6bc9002e8124ac4317e63679bfaa",
+    "heartbeat": "4de9d2e10ae7abad087c414dfec7f15188e4c68c25d9a8a5b0917513f0cd97dc"
+  },
+  "interpretation": "Gate 0 passed; Gate 1 pilot exceeded no configured memory cap but stopped at the fixed cumulative wall cap before any G0 or recommendation. Production and evaluator were not run."
+}
