@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-28 21:30 KST",
+  "checked_at": "2026-11-30",
   "workstreams": [
     {
       "id": "SRC-01",
@@ -661,6 +661,15 @@
       "evidence": "S7_COMPUTATIONAL_CLOSEOUT.md; 0/400 G0, 0/24,000 recs, no seal/evaluator; final supervisor report missing; static runner review found directed-edge orientation defect; task-zone time .7613s JSON vs 1.474s prose",
       "next_action": "Do not restart; classify as no external result and preserve computational limitation.",
       "acceptance": "Implementation-only feasibility; runner defect/time discrepancy and missing exit telemetry documented.",
+      "depends_on": []
+    },
+    {
+      "id": "S7-V2-01",
+      "title": "Research 3.3 corrected large-line external validation",
+      "status": "PARTIAL",
+      "evidence": "research/supplementary_validation/s7/v2/S7_V2_TECHNICAL_AUDIT.md; research/supplementary_validation/s7/v2/S7_V2_TEST_RESULTS.json",
+      "next_action": "Complete Gate 0 GitHub CI; freeze pilot and production execution locks; run the six-G0 outcome-blind feasibility pilot before deciding whether production fits the fixed 14,400-second/4-GiB cap.",
+      "acceptance": "Gate 0 exactness and CI pass; Gate 1 runtime feasibility pass; then 400 G0, 24,000 sealed recommendations, 50,000 shared intervention responses and 10,000 bootstrap draws or an accurately recorded partial/block.",
       "depends_on": []
     }
   ],

@@ -1,0 +1,52 @@
+{
+  "schema": "S7_V2_TEST_RESULTS_V1",
+  "status": "GATE_0_AWAITING_LOCKED_CI",
+  "v2_focused_tests": {
+    "tests": 6,
+    "passed": 6,
+    "failed": 0,
+    "command": "Python 3.11.15 venv: python -m unittest tests.test_s7_v2_adapter -v"
+  },
+  "combined_task_zone_tests": {
+    "tests": 9,
+    "passed": 9,
+    "failed": 0,
+    "command": "Python 3.11.15 venv: python -m unittest tests.test_s7_v2_adapter tests.test_s7_task_zone_fast -v"
+  },
+  "full_repository_tests": {
+    "tests_discovered": 494,
+    "passed": 486,
+    "failed": 3,
+    "errors": 5,
+    "status": "FAILED_LOCAL_ENVIRONMENT_MISMATCH",
+    "failure_categories": {
+      "jsonschema_missing_in_s7_runtime": 6,
+      "frozen_research4_dependency_fingerprint_differs_from_s7_runtime": 1,
+      "windows_line_ending_changes_frozen_jsonl_digest": 1
+    },
+    "frozen_sources_or_validators_changed": false
+  },
+  "py_compile": "PASS",
+  "git_diff_check": "PASS",
+  "official_full_graph": {
+    "nodes": 98,
+    "directed_edges": 485,
+    "independent_taskzone_reference_comparisons": 2,
+    "matches": 2,
+    "task_results": {
+      "Station2": {
+        "edge_pairs": 4,
+        "nodes": 4
+      },
+      "Station3": {
+        "edge_pairs": 49,
+        "nodes": 22
+      }
+    },
+    "intervention_or_evaluator_accessed": false
+  },
+  "ridge_direction_regression": "PASS_ACTUAL_FIT_AND_RECOMMENDATION",
+  "end_to_end_fixture": "PASS_RECOMMENDATION_SEAL_EVALUATION_AGGREGATE_BOOTSTRAP_CSV",
+  "pilot_or_production_units_generated": 0,
+  "notes": "Remote CI on a clean Linux checkout is still required. The full test suite local failure is reported and is not treated as a scientific failure."
+}

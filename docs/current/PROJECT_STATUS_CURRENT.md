@@ -1,6 +1,6 @@
 # 프로젝트 현재 상태
 
-기준일: 2026-11-28 21:30 KST. 현재 상태는 이 표와 `docs/research_state_current.json`에만 정의한다.
+기준일: 2026-11-30. 현재 상태는 이 표와 `docs/research_state_current.json`에만 정의한다.
 과거 문서는 `docs/history/`, 시간순 기록은 `WORK_LOG.md`에 보존한다. 외부 PR의 증거는 병합 여부를 명시한다.
 
 | ID | 연구 흐름 | 상태 | 근거 | 다음 행동 |
@@ -69,6 +69,7 @@
 | E-EXTENSION-CLOSEOUT | Final Research E budget extension and C–D–E/S4/S5 integration | VERIFIED | research/budget_adaptive_repair/RESEARCH_E_EXTENSION_RESULTS.md; FINAL_RESEARCH_FRAMEWORK.md; 16,560 saved S4/S5 unit rows reaggregated; B5–9 NOT_RUN; no new data | Use completed, limited post-hoc results in the final report; do not start further experiments. |
 | S6-POSTHOC | S6 saved S4 error-value and policy reaggregation | VERIFIED | research/supplementary_validation/s6/S6_B1_POLICY_MATRIX_CLOSEOUT.md; outputs/saved_candidates_v6; Development 80/replication 160; T5−M4 −.008664 CI [−.020398,0], 4/1/155, Holm p=1.0; type-ranked−M4 −.002204 CI [−.009283,.003545], 2/1/157 | Report as retrospective post-hoc evidence; superiority, equivalence and noninferiority not established. |
 | S7-EXTERNAL | S7 two-task external semisynthetic validation | PARTIAL | S7_COMPUTATIONAL_CLOSEOUT.md; 0/400 G0, 0/24,000 recs, no seal/evaluator; final supervisor report missing; static runner review found directed-edge orientation defect; task-zone time .7613s JSON vs 1.474s prose | Do not restart; classify as no external result and preserve computational limitation. |
+| S7-V2-01 | Research 3.3 corrected large-line external validation | PARTIAL | research/supplementary_validation/s7/v2/S7_V2_TECHNICAL_AUDIT.md; research/supplementary_validation/s7/v2/S7_V2_TEST_RESULTS.json | Complete Gate 0 GitHub CI; freeze pilot and production execution locks; run the six-G0 outcome-blind feasibility pilot before deciding whether production fits the fixed 14,400-second/4-GiB cap. |
 
 실행 코드 회수, frozen 산출물 검사, 인과발견 재실행, 관측 적합, 독립 개입 검증을 서로 다른 완료 단계로 취급한다.
 이 표의 일관성 검사가 연구 결과의 진실성을 보증하지는 않는다.
