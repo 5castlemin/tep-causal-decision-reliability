@@ -83,7 +83,6 @@ def main():
     args = parser.parse_args()
 
     priv = args.private_root
-    priv.mkdir(parents=True, exist_ok=True)
     if args.stage == "evaluation":
         state_file = priv / "run_state.json"
         seal_file = priv / "recommendations.json"
@@ -127,7 +126,11 @@ def main():
               "run_status": state.get("status"), "elapsed_stage_seconds": elapsed,
               "cumulative_elapsed_seconds": cumulative, "process_tree_rss_bytes": rss,
               "peak_process_tree_rss_bytes": peak, "process_tree_pids": pids}
-        atomic_json(heartbeat_path, hb)
+        # Let a new runner initialize its private root. Writing the first
+        # heartbeat here would make an empty directory look like an unknown
+        # prior attempt to the runner's fail-closed resume check.
+        if priv.exists():
+            atomic_json(heartbeat_path, hb)
         if cumulative >= args.wall_cap_seconds:
             stop_reason = "CUMULATIVE_WALL_CAP"
             stop_tree(proc.pid)

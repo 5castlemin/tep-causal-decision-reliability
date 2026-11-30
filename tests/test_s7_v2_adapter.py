@@ -23,6 +23,7 @@ from research.supplementary_validation.s7.v2.task_zone_v2 import (
 )
 from s7_external_runner_v2 import POLICIES, TASKS, canon, evaluation_stage, selected_action, sha, sha_value, validate_sealed_recommendations
 import s7_external_runner_v2 as runner
+from s7_v2_resource_supervisor import main as supervisor_main
 
 
 class S7V2AdapterTests(unittest.TestCase):
@@ -145,6 +146,33 @@ class S7V2AdapterTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             result = subprocess.run(command, cwd=td, check=True, capture_output=True, text=True)
         self.assertEqual(Path(result.stdout.strip()).resolve(), ROOT.resolve())
+
+    def test_supervisor_does_not_precreate_new_private_root(self):
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            private = base / "new-private-run"
+            runner_script = base / "runner.py"
+            runner_script.write_text(
+                "import pathlib,sys; p=pathlib.Path(sys.argv[sys.argv.index('--private-root')+1]); "
+                "assert not p.exists(); p.mkdir(parents=True); (p/'started').write_text('ok')\n",
+                encoding="utf-8",
+            )
+            lock = base / "lock.json"; lock.write_text("{}\n", encoding="utf-8")
+            contract = base / "contract.json"; contract.write_text("{}\n", encoding="utf-8")
+            source = base / "source"; source.mkdir()
+            public = base / "public"
+            argv = [
+                "s7_v2_resource_supervisor.py", "--stage", "recommendation",
+                "--python", sys.executable, "--runner", str(runner_script),
+                "--lock", str(lock), "--contract", str(contract), "--lock-sha256", "fixture",
+                "--source-root", str(source), "--private-root", str(private),
+                "--public-output", str(public), "--wall-cap-seconds", "30",
+                "--rss-cap-bytes", str(4 * 1024**3), "--poll-seconds", "0.1",
+            ]
+            with patch("sys.argv", argv):
+                supervisor_main()
+            self.assertEqual((private / "started").read_text(encoding="utf-8"), "ok")
+            self.assertTrue((private / "resource_report.json").exists())
 
     def test_actual_ridge_recommendation_uses_oriented_edges(self):
         rng = np.random.default_rng(19)
