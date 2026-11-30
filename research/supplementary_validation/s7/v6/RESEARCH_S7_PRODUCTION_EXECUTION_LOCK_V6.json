@@ -1,6 +1,6 @@
 {
   "atomic_checkpoint": "V4 atomic per-node RDS/KDE checkpoint plus hash-validated per-G0 60-recommendation checkpoint",
-  "attempt_id": "production-attempt-01",
+  "attempt_id": "production-attempt-02",
   "code_sha256": {
     "research/external_validation/semisynthetic_adapter/float_hard_do_adapter.py": "52944457c15d18281a799462d78cd8c402f039401c26782eb0f427db026d35e3",
     "research/original_objective/g0_candidate.py": "357ee60f8cdb6903f05967252a8f3462a403932c4a5bc9a24870c34beec19560",
@@ -22,11 +22,11 @@
     "research/supplementary_validation/s7/v5/s7_external_runner_v5.py": "b851b91f1e31046fc48b192f9fdfc7fd3b9e4dfdce519a0c083221b8f330f057",
     "tests/test_s7_policy_acceleration_v5.py": "da6729b3f31b40d2ffd69d74412a01ebd2c398371b4e9a3b5f4f9c52dca6647f",
     "research/supplementary_validation/s7/v6/s7_policy_acceleration_v6.py": "888282e83555ec4f4df92545dcd4bb494be31e9d89dbb4acd6485f10c89f2cc2",
-    "research/supplementary_validation/s7/v6/s7_external_runner_v6.py": "028a7e741127c2cdd201863b7aee6899a55640af09efcbbc183bc76bf53dd9be",
-    "tests/test_s7_policy_acceleration_v6.py": "0efb58810d8b16c9c73a56f1a1ae139b03f4788e17ddb57eadc51d4ba3b9919a"
+    "research/supplementary_validation/s7/v6/s7_external_runner_v6.py": "a6dca2e5c13e0cbed2182837d96aae0c61ec1e3d804594de837f23993bd8a713",
+    "tests/test_s7_policy_acceleration_v6.py": "101e99611f64f7a4642a28bb59fa2c5cdff166894f309c75359dc1a08ddb3dec"
   },
-  "contract_sha256": "bf9a397a2b81ac17b70cc53d948f4d9709cdeba81e9623a7dc27f8ce4491cbfd",
-  "execution_code_commit": "85c633d9b858d0b3deafc2edb2b58ee4a2db1829",
+  "contract_sha256": "ad834a6653c4e0966c53888608a4e706655ff0d4c7125693cb71665c650f2a0a",
+  "execution_code_commit": "41af2f3c30f1dbf1f00926ad571fff407c250b5c",
   "information_boundary": {
     "evaluation_requires_complete_sealed_recommendation_manifest": true,
     "pilot_intervention_evaluation_allowed": false,
@@ -51,7 +51,7 @@
     "rpy2": "3.6.2",
     "scipy": "1.15.3"
   },
-  "schema": "S7_V6_EXECUTION_LOCK_V2",
+  "schema": "S7_V6_EXECUTION_LOCK_V3",
   "source_commit": "8da3729e6383f0e1cbe7740bb6ab7ac4977ac7f9",
   "source_sha256": {
     "LICENSE.txt": "6a634b3bd173bbc6e9fdc9aeb5ff523e43e33679e6267e241fccb1b1884b2b93",
@@ -69,14 +69,14 @@
   "training_numeric_sha256": "e49b9206b7ce93ac13340e5f6088f6a7f9f4d4fd4769e439e76e4d9022feb044",
   "resource_limits": {
     "wall_seconds_cumulative": 28800,
-    "prior_cumulative_seconds": 3938.188,
-    "remaining_seconds": 24861.812,
+    "prior_cumulative_seconds": 3940.2349999998696,
+    "remaining_seconds": 24859.76500000013,
     "aggregate_process_tree_rss_bytes": 4294967296,
     "parallel_sampling": 1
   },
   "inherited_v4_resource_ledger": {
-    "total_elapsed_seconds": 3938.188,
-    "ledger_sha256": "ea22cf0907ed0a74709d52676e1789fd8e1a7e8e4332f33c3e376c9b21b3345a"
+    "total_elapsed_seconds": 3940.2349999998696,
+    "ledger_sha256": "5825e715321d4a8995391a27b38b326745d642eee66f1ee8b6a59b88332cf3be"
   },
   "pilot_manifest_content_sha256": "912b8c7c1b4d3b8a20b3589a78dd7fc96df153239fe519a65b55527bb5ea2807",
   "shared_generator_identity": {
@@ -85,6 +85,17 @@
     "training_csv_sha256": "59bf486c2d95a58a783cdb12486f873547223f234000194b2b4e1bfc78918059",
     "training_numeric_sha256": "e49b9206b7ce93ac13340e5f6088f6a7f9f4d4fd4769e439e76e4d9022feb044"
   },
-  "supersedes_lock_sha256": "97b104858cc04693f09de1a533103458fba3e5e70815712463416961c81728e6",
-  "lock_revision_reason": "Rebased inherited code_sha256 entries on the v5 lock, which matched the currently verified v4 implementation; the archived v4 production lock carried one stale runner digest."
+  "failed_preinitialization_attempts": [
+    {
+      "attempt_id": "production-attempt-01",
+      "elapsed_seconds": 2.047,
+      "exit_code": 1,
+      "reason": "runner import path incorrectly referenced v5 package",
+      "completed_g0": 0,
+      "completed_recommendations": 0,
+      "evaluator_started": false
+    }
+  ],
+  "supersedes_lock_sha256": "577081a85745fedea8c4d73639a639817d7cb164327048bd293e90f17873cfb0",
+  "lock_revision_reason": "Attempt 01 failed before runner initialization. Corrected the v6 module import and updated the cumulative ledger baseline; all science settings and seeds remain fixed."
 }
