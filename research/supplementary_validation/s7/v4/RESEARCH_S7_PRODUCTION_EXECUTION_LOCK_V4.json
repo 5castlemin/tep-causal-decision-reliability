@@ -1,0 +1,59 @@
+{
+  "atomic_checkpoint": "V4 atomic per-node RDS/KDE checkpoint plus hash-validated per-G0 60-recommendation checkpoint",
+  "attempt_id": "production-attempt-01",
+  "code_sha256": {
+    "research/external_validation/semisynthetic_adapter/float_hard_do_adapter.py": "52944457c15d18281a799462d78cd8c402f039401c26782eb0f427db026d35e3",
+    "research/original_objective/g0_candidate.py": "357ee60f8cdb6903f05967252a8f3462a403932c4a5bc9a24870c34beec19560",
+    "research/original_objective/policy_engine.py": "eeab5fa8f565f01970c610a356c57bbdbd05ed247e53d8c033ce06e56642e7ef",
+    "research/supplementary_validation/s7/v2/s7_external_runner_v2.py": "287a2974f94ce83275944c68f9d93bc1f5c361be7bc449e0b14ae4eb2e002885",
+    "research/supplementary_validation/s7/v2/task_zone_v2.py": "837a50876138a31afe3812a999fbfc85efb8618c94d50d9b9a8b98a09ea37ec6",
+    "research/supplementary_validation/s7/v4/drf_checkpoint_v4.py": "0654a1a00033195413687539a97f44bcb08b0a852e1ec7a9fb466759b70dee4a",
+    "research/supplementary_validation/s7/v4/s7_external_runner_v4.py": "180d1c7443e27d9608e01001c279cddde3a6bfdf049abe719c750e549b22e7aa",
+    "research/supplementary_validation/s7/v4/s7_v4_resource_supervisor.py": "e783d434eb848891a4533647203aadc4874f53de0ba86c2f16776afcfb80f43c",
+    "research/supplementary_validation/s7/v4/validate_checkpoint_runtime_v4.py": "6ecd2a3720f34e6c02576e3a2e967200adfadb7f154ce94fc0db8ebd096d6054",
+    "research/within_task_repair_prioritization/s3_analysis.py": "debf98bf9e48ff852201e25315f4ac90645e998820a8015a87623128deed8227",
+    "src/decision_mvp.py": "18a6dcc144368895e781272d3f83f731620533333633bce975ebedb27a55225a",
+    "src/integrated_pilot.py": "c2ff4d1bf0cb91f5206c285cf7b107c519aaa5598b2dc03e3d5c08327162d176",
+    "src/pilot_fit.py": "a02bedd4befe7f3627a2d709822267961a2cfc593b9e783d8b23ed3744f08a96",
+    "tests/test_s7_drf_checkpoint_v4.py": "16ba4855073534413eda32469c0d88829ff5aacd4f6f693e789fffa7e224076a",
+    "tests/test_s7_external_runner_v4.py": "056d06522674f8bb3f7af11b5b6b4a37c5f4099a7ad0ba86ecddb0e6a8e53aa3",
+    "tests/test_s7_v2_adapter.py": "6bcb2fdd9b5dffcd76a98fd87043a00b96bf9cbb26ba106e1b13717eb93a9d36"
+  },
+  "contract_sha256": "a62e6406b1c253362678406b6fb1e90493229b4a74656de46313082a20f6866c",
+  "execution_code_commit": "99cf9d2a59253c38a53be228e523ed1860936701",
+  "information_boundary": {
+    "evaluation_requires_complete_sealed_recommendation_manifest": true,
+    "pilot_intervention_evaluation_allowed": false,
+    "recommendation_reads_intervention_outcomes": false
+  },
+  "legacy_v1_contract_sha256": "085af1949ed00c79f3e782224cb11e6ad83564fc695113e8029925ccb32432ad",
+  "legacy_v1_lock_sha256": "1f14d0ff623bee93abb9e37471ae689a98f393826bd92143f0236bce866319cc",
+  "lock_role": "production_external_validation",
+  "resource_supervisor": "S7 v4 durable cumulative stage/total wall, process-tree RSS and disk telemetry supervisor",
+  "run_id": "s7-causalassembly-two-station-tasks-20261130-v4",
+  "runtime": {
+    "R": "4.5.3",
+    "causalAssembly": "1.2.1",
+    "causalAssembly_source_commit": "8da3729e6383f0e1cbe7740bb6ab7ac4977ac7f9",
+    "drf": "1.3.1",
+    "networkx": "3.4.2",
+    "numpy": "2.2.6",
+    "pandas": "2.3.1",
+    "platform": "Windows; isolated S7 Python venv and R library",
+    "psutil": "7.2.2",
+    "python": "3.11.15",
+    "rpy2": "3.6.2",
+    "scipy": "1.15.3"
+  },
+  "schema": "S7_V4_EXECUTION_LOCK_V1",
+  "source_commit": "8da3729e6383f0e1cbe7740bb6ab7ac4977ac7f9",
+  "source_sha256": {
+    "LICENSE.txt": "6a634b3bd173bbc6e9fdc9aeb5ff523e43e33679e6267e241fccb1b1884b2b93",
+    "causalAssembly/drf_fitting.py": "4cf62e0b9d0765842b7206111663462cf7a00f247e6858989df53d4f2a4c1baa",
+    "causalAssembly/models_dag.py": "260f3c394a1eb8b7425f831248381cc4ee540b18f3bcdd13d1a40d4b316db62f",
+    "data/data_sets/n_500_synthdata/assembly_Station2.csv": "037b940092911abbfc1b91703cbf6a915146325106117ecbc013e9060c4606f1",
+    "data/data_sets/n_500_synthdata/assembly_Station3.csv": "6f082d9856ce45d59ddc0a3c41b43f34b21e0d168f36d4febfefa8dde64821e3",
+    "data/data_sets/n_500_synthdata/assembly_line_500.csv": "383e7bac70eae14d9707bee00aeda0a29d649445c6e73f08fd2bc548703f461c",
+    "data/ground_truth/ground_truth.json": "f015fbe1a1955446169ecdc9251d99792f5c49c2343699ab30e7fdd2960595ae"
+  }
+}
