@@ -1,0 +1,35 @@
+{
+  "schema": "S7_V5_RESOURCE_REPORT_V1",
+  "status": "PILOT_COMPLETE_FULL_PRODUCTION_NOT_STARTED",
+  "limits": {
+    "cumulative_wall_seconds": 14400,
+    "cumulative_pilot_seconds": 1800,
+    "aggregate_process_tree_rss_bytes": 4294967296
+  },
+  "historical_v4_plus_v5": {
+    "initialization_seconds": 2977.0,
+    "pilot_cumulative_seconds": 961.188,
+    "total_elapsed_seconds": 3938.188,
+    "peak_rss_bytes_v5_pilot": 541040640,
+    "remaining_total_seconds": 10461.812,
+    "remaining_pilot_seconds": 838.812,
+    "limit_exceeded": false
+  },
+  "v5_pilot": {
+    "elapsed_seconds": 59.328,
+    "completed_g0": 6,
+    "completed_recommendations": 360,
+    "exit_code": 0,
+    "stop_reason": null
+  },
+  "production": {
+    "g0": 0,
+    "recommendations": 0,
+    "intervention_response_rows": 0,
+    "bootstrap_replicates": 0,
+    "status": "NOT_RUN_RESOURCE_FEASIBILITY_NOT_ESTABLISHED"
+  },
+  "evaluator_started": false,
+  "forecast_note": "S5 scaling is an arithmetic extrapolation, not an S7 measurement; the full locked workload was not credibly demonstrated to fit within remaining wall time.",
+  "private_artifact_manifest_sha256": "dce218c80746614657a57eb2f4e190cb536fd9e17e966784c9110a9b2bc5e083"
+}

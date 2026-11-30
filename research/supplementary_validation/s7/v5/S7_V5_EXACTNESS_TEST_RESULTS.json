@@ -1,31 +1,17 @@
 {
   "schema": "S7_V5_EXACTNESS_TEST_RESULTS_V1",
-  "status": "PREEXECUTION_FIXTURES_PASS",
+  "status": "OPTIMIZATION_AND_PILOT_REPLAY_PASS; PRODUCTION_NOT_RUN",
   "tests": {
-    "all_four_node_ordered_dags_structural_sets": {
-      "cases": 64,
-      "result": "PASS"
-    },
+    "all_four_node_ordered_dags_structural_sets": {"cases": 64, "result": "PASS"},
     "off_task_intermediate_ancestor_path": "PASS",
     "budget_prefixes_and_edit_logs": "PASS",
     "S3_greedy_T5_and_full_T_trajectories": "PASS",
     "Random_and_Type_ranked_M4_trajectories": "PASS",
-    "v4_Station2_180_recommendation_replay": "NOT_RUN_PENDING_PILOT",
-    "recommendation_evaluator": "NOT_RUN"
+    "v4_Station2_180_recommendation_replay": {"compared": 180, "exact": 180, "mismatches": 0, "result": "PASS"},
+    "six_G0_pilot_recommendation": {"completed_g0": 6, "completed_recommendations": 360, "manifest_content_sha256": "912b8c7c1b4d3b8a20b3589a78dd7fc96df153239fe519a65b55527bb5ea2807", "outcomes_read": false, "result": "PASS"},
+    "recommendation_evaluator": "NOT_RUN_BY_DESIGN"
   },
-  "focused_suite": {
-    "discovered": 28,
-    "passed": 28,
-    "failed": 0,
-    "python": "3.11.15",
-    "runtime_source": "existing C:\\DAT_RESEARCH\\research-s5 isolated runtime"
-  },
-  "preserved_semantics": [
-    "legacy task-zone pair set and node set",
-    "legacy open backdoor simple-path collider rule",
-    "T1-T6 fixed universes and zero-denominator behavior",
-    "unit edit costs and greedy selector/tie-break/fallback",
-    "existing Random M4 per-task seed and candidate ordering",
-    "same training frame and learner alpha/action grid"
-  ]
+  "focused_suite": {"discovered": 28, "passed": 28, "failed": 0, "python": "3.11.15", "runtime_source": "existing C:\\DAT_RESEARCH\\research-s5 isolated runtime"},
+  "preserved_semantics": ["legacy task-zone pair set and node set", "legacy open backdoor simple-path collider rule", "T1-T6 fixed universes and zero-denominator behavior", "unit edit costs and greedy selector/tie-break/fallback", "existing Random M4 per-task seed and candidate ordering", "same training frame and learner alpha/action grid"],
+  "limitations": ["Station-specific wall time was not separately persisted", "No intervention or tracking-loss result exists", "Historical evaluation scaling used for feasibility is extrapolative, not measured on S7"]
 }
