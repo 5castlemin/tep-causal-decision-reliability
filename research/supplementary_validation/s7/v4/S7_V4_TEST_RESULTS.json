@@ -1,9 +1,9 @@
 {
-  "schema": "S7_V4_PREEXECUTION_TEST_RESULTS_V1",
+  "schema": "S7_V4_TECHNICAL_TEST_RESULTS_V1",
   "technical_runtime_fixture": "research/supplementary_validation/s7/v4/S7_DRF_CHECKPOINT_RUNTIME_V4.json",
   "focused_tests": {
-    "discovered": 23,
-    "passed": 23,
+    "discovered": 21,
+    "passed": 21,
     "failed": 0,
     "suite": [
       "tests.test_s7_drf_checkpoint_v4",
@@ -15,6 +15,7 @@
   },
   "python_compile": "PASS",
   "git_diff_check": "PASS",
-  "study_g0_or_recommendations": "NOT_RUN",
+    "pilot_g0_or_recommendations": "PARTIAL: 3 of 6 G0, 180 of 360 recommendations; outcome-blind",
+    "production_g0_or_recommendations": "NOT_RUN_GATE_1_NOT_PASSED",
   "intervention_evaluator": "NOT_RUN"
 }

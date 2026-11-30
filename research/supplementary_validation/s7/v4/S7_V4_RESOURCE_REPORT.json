@@ -1,0 +1,63 @@
+{
+  "schema": "S7_V4_PUBLIC_RESOURCE_REPORT_V1",
+  "run_id": "s7-causalassembly-two-station-tasks-20261130-v4",
+  "final_status": "RESEARCH_3_3_PARTIAL",
+  "limits": {
+    "initialization_stage_seconds": 3600,
+    "pilot_stage_seconds": 900,
+    "cumulative_wall_seconds": 14400,
+    "process_tree_rss_bytes": 4294967296
+  },
+  "initialization": {
+    "completed_nodes": 98,
+    "elapsed_supervised_seconds": 2977.0,
+    "peak_process_tree_rss_bytes": 804466688,
+    "model_archive_bytes": 148792297,
+    "free_disk_at_start_bytes": 18051371008,
+    "available_ram_at_start_bytes": 7009693696,
+    "exit_code": 0
+  },
+  "pilot_attempt_01": {
+    "elapsed_seconds": 4.094,
+    "completed_g0": 0,
+    "completed_recommendations": 0,
+    "exit_code": 1,
+    "reason": "training CSV parser did not preserve the sealed numeric hash"
+  },
+  "pilot_attempt_02": {
+    "elapsed_seconds": 897.766,
+    "cumulative_pilot_elapsed_seconds": 901.86,
+    "nominal_cap_overshoot_seconds": 1.86,
+    "stop_reason": "STAGE_WALL_CAP",
+    "exit_code": 15,
+    "completed_g0": 3,
+    "planned_g0": 6,
+    "completed_recommendations": 180,
+    "planned_recommendations": 360,
+    "completed_g0_by_task": {
+      "Station2": 3,
+      "Station3": 0
+    },
+    "peak_process_tree_rss_bytes": 279990272,
+    "free_disk_at_start_bytes": 17702887424,
+    "available_ram_at_start_bytes": 7201693696,
+    "complete_unit_checkpoints": 3,
+    "recommendation_seal": false
+  },
+  "cumulative": {
+    "wall_seconds_used": 3878.86,
+    "wall_seconds_remaining": 10521.14,
+    "peak_process_tree_rss_bytes": 804466688,
+    "production_started": false,
+    "intervention_evaluation_started": false,
+    "bootstrap_started": false
+  },
+  "private_artifact_manifest": {
+    "scope": "local private run artifacts; not included in Git",
+    "file_count": 214,
+    "total_bytes": 150628942,
+    "sha256": "bddf24d886cdb9b432deddf72911f8844cf3dd55bbad0f4a11345c1462e2295b",
+    "verification": "214 of 214 file hashes re-read and matched"
+  },
+  "interpretation": "The pilot cap was exceeded by 1.86 seconds because the supervisor polls on a two-second interval. The cumulative cap and RSS cap were not reached. Gate 1 did not pass; no external tracking-loss result exists."
+}

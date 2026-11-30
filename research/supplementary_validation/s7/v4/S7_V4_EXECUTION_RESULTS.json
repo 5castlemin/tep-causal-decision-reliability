@@ -1,0 +1,102 @@
+{
+  "schema": "S7_V4_EXECUTION_RESULTS_V1",
+  "status": "RESEARCH_3_3_PARTIAL",
+  "classification": "corrected S7 execution; outcome-blind feasibility pilot incomplete at its locked resource cap",
+  "run_id": "s7-causalassembly-two-station-tasks-20261130-v4",
+  "execution_code_commit": "3d68788384fde56e10bd62e44fc58c32aac6e4e6",
+  "reporting_commit_at_closeout": "90c9d56038f4318e61f87d2400e297830db6b04d",
+  "source": {
+    "package": "causalAssembly",
+    "version": "1.2.1",
+    "commit": "8da3729e6383f0e1cbe7740bb6ab7ac4977ac7f9",
+    "nodes": 98,
+    "directed_edges": 485,
+    "observational_rows": 500
+  },
+  "initialization": {
+    "status": "COMPLETE",
+    "fit_seed": 2026112807,
+    "training_seed": 2026112808,
+    "completed_nodes": 98,
+    "training_rows": 512,
+    "runner_elapsed_seconds": 2973.1283137998544,
+    "supervised_stage_elapsed_seconds": 2977.0,
+    "stage_cap_seconds": 3600,
+    "peak_process_tree_rss_bytes": 804466688,
+    "archive_bytes_at_stage_exit": 148792297,
+    "conditional_node_fit_time_sum_seconds": 1403.11698659975,
+    "fit_manifest_sha256": "16aa98612e04d43a8f843066624a9e65b2c378ef678a4e5e48cf95396727189b",
+    "model_archive_sha256": "a2a298ddd054c03fcf35fdb42548113d79ce50e81006792264a5d7da29388be9",
+    "training_csv_sha256": "59bf486c2d95a58a783cdb12486f873547223f234000194b2b4e1bfc78918059",
+    "training_numeric_sha256": "e49b9206b7ce93ac13340e5f6088f6a7f9f4d4fd4769e439e76e4d9022feb044",
+    "fit_parameters": {
+      "num_trees": 2000,
+      "min_node_size": 15,
+      "splitting_rule": "FourierMMD"
+    }
+  },
+  "pilot_attempt_01": {
+    "status": "FAILED_BEFORE_G0",
+    "elapsed_seconds": 4.0939999998081475,
+    "completed_g0": 0,
+    "completed_recommendations": 0,
+    "cause": "Frozen pandas default CSV parser did not reproduce the sealed float64 numeric hash; no intervention evaluator ran."
+  },
+  "pilot_attempt_02": {
+    "status": "PARTIAL_RESOURCE_CAP",
+    "seed_namespace": "s7-v4-feasibility-pilot-20261130",
+    "planned_g0": 6,
+    "completed_g0": 3,
+    "completed_g0_by_station": {
+      "Station2": 3,
+      "Station3": 0
+    },
+    "planned_recommendations": 360,
+    "completed_recommendations": 180,
+    "complete_unit_checkpoints": 3,
+    "recommendation_manifest_sealed": false,
+    "supervised_elapsed_seconds": 897.7660000000615,
+    "cumulative_same_stage_elapsed_seconds_including_attempt_01": 901.8599999998696,
+    "stage_cap_seconds": 900,
+    "cap_overshoot_seconds_from_two_second_polling": 1.8599999998696475,
+    "cumulative_run_elapsed_seconds": 3878.8599999998696,
+    "peak_process_tree_rss_bytes": 279990272,
+    "stop_reason": "STAGE_WALL_CAP"
+  },
+  "production": {
+    "status": "NOT_RUN_GATE_1_NOT_PASSED",
+    "planned_g0": 400,
+    "completed_g0": 0,
+    "planned_recommendations": 24000,
+    "completed_recommendations": 0,
+    "recommendation_seal": "NOT_CREATED",
+    "intervention_response_rows_planned": 50000,
+    "intervention_response_rows_completed": 0,
+    "bootstrap_replicates_planned": 10000,
+    "bootstrap_replicates_completed": 0
+  },
+  "information_boundary": {
+    "intervention_outcomes_read_during_recommendation": false,
+    "intervention_evaluator_run": false,
+    "production_outcomes_generated": false
+  },
+  "resource_limits": {
+    "initialization_stage_cap_seconds": 3600,
+    "pilot_stage_cap_seconds": 900,
+    "cumulative_wall_cap_seconds": 14400,
+    "process_tree_rss_cap_bytes": 4294967296,
+    "parallel_response_sampling": 1,
+    "cumulative_wall_used_seconds": 3878.8599999998696,
+    "cumulative_wall_remaining_seconds": 10521.14000000013,
+    "production_not_started_because": "The outcome-blind pilot did not complete within its locked stage budget; the gate was not passed."
+  },
+  "pilot_model_reuse": {
+    "shared_model_archive_sha256": "a2a298ddd054c03fcf35fdb42548113d79ce50e81006792264a5d7da29388be9",
+    "shared_training_csv_sha256": "59bf486c2d95a58a783cdb12486f873547223f234000194b2b4e1bfc78918059",
+    "round_trip_numeric_hash_verified": true,
+    "separate_process_reloaded_archive_for_pilot": true,
+    "new_drf_fit_during_pilot": false
+  },
+  "study_level_inference": "No external tracking-loss or policy performance result was produced. The partial computational pilot is not an S7 external validation result.",
+  "private_raw_artifacts_in_public_repository": false
+}
