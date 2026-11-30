@@ -1,0 +1,145 @@
+{
+  "attempt_id": "production-attempt-01",
+  "checkpointing": {
+    "evaluator_requires_complete_sealed_recommendations": true,
+    "g0_level_recommendation_checkpoints": true,
+    "model_archive_shared_across_all_stages": true,
+    "node_level_model_checkpoints": true,
+    "resume_preserves_cumulative_wall_time": true
+  },
+  "classification": "NEW_CONDITIONAL_EXTERNAL_SEMISYNTHETIC_RECONSTRUCTION",
+  "decision": {
+    "action_grid_rule": "training X empirical quantiles 0.1, 0.3, 0.5, 0.7, 0.9 (linear); five distinct values required",
+    "budgets": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "edit_cost": "one per atomic directed-edge repair",
+    "learner": "existing Ridge learner, alpha=1.0",
+    "policies": [
+      "S0",
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "FULL_GREEDY",
+      "T5_GUIDED_M4",
+      "FULL_T_GUIDED_M4",
+      "RANDOM_M4",
+      "TYPE_RANKED_M4",
+      "GRAPH_FREE_ASSOCIATION",
+      "REFERENCE_GRAPH_LEARNER"
+    ],
+    "primary": {
+      "budget": 2,
+      "contrast": "L(S0)-L(Frozen M4)",
+      "gamma": 0,
+      "positive_favors_m4": true
+    },
+    "secondary_contrasts": [
+      "M4-FULL_GREEDY",
+      "M4-GRAPH_FREE_ASSOCIATION",
+      "T5_GUIDED_M4-M4",
+      "FULL_T_GUIDED_M4-M4"
+    ],
+    "target_rule": "training Y mean + 1 sample SD; scale is training Y sample SD",
+    "tracking_loss": "((mean(Y_action)-target)^2 - sample_variance(Y_action)/n) / scale^2; ddof=1; no clipping"
+  },
+  "design": {
+    "execution_revision": "S7 v6 production: v5 exact policy acceleration with G0-boundary trajectory-cache release; shared hash-verified v4 DRF archive; existing scientific contract retained.",
+    "fitted_dgp_count": 1,
+    "full_graph_edge_count": 485,
+    "full_graph_node_count": 98,
+    "full_joint_graph": true,
+    "source_commit": "8da3729e6383f0e1cbe7740bb6ab7ac4977ac7f9",
+    "source_observational_rows": 500,
+    "source_package": "causalAssembly",
+    "source_version": "1.2.1",
+    "task_selection": "within each eligible station: directed backdoor-free strict-indirect pairs first, then shortest station-local directed path, then lexical action/target; graph-only selection",
+    "task_strata": {
+      "Station2": {
+        "action": "Station2_mp_13",
+        "station_local_path_edges": 2,
+        "target": "Station2_mp_33"
+      },
+      "Station3": {
+        "action": "Station3_mp_43",
+        "station_local_path_edges": 2,
+        "target": "Station3_mp_45"
+      }
+    }
+  },
+  "evaluation": {
+    "actions_per_task_stratum": 5,
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 2026112809,
+    "interval": "pointwise percentile 95%; shared action-loss table and common G0/action resamples across policy contrasts",
+    "recommendations_sealed_before_intervention_sampling": true,
+    "response_rows_per_action": 5000,
+    "response_rows_per_task_stratum": 25000,
+    "shared_action_vectors_within_task_stratum": true,
+    "total_response_rows": 50000,
+    "uncertainty": [
+      "G0-only",
+      "action-MC-only",
+      "two-source paired"
+    ]
+  },
+  "generator": {
+    "corrected_execution": true,
+    "dag_rejections_redrawn": false,
+    "false_adjacency_rate": 0.05,
+    "fit_seed": 2026112807,
+    "g0_count_per_task_stratum": 200,
+    "g0_id_start": 971000,
+    "seed_namespace": "s7-final-causalassembly-20261128-v1",
+    "training_rows": 512,
+    "training_seed": 2026112808,
+    "true_adjacency_corruption_rate": 0.15
+  },
+  "limitations": [
+    "Two station task strata share one fitted full-line DGP and one training frame; no independent environment-level inference.",
+    "G0 units are corruption draws conditional on one fitted DGP, not independent SCMs.",
+    "Reference-DAG-assisted repair, semisynthetic DRF assumptions, five-action grid, one target rule, and atomic edge-count cost condition all results.",
+    "No physical manufacturing intervention or deployment claim.",
+    "The official source is AGPL-3.0; raw source data and private model/output artifacts are not redistributed in this repository.",
+    "This is a corrected v4 execution, not a continuation of the v1/v2 attempts; no production outputs are asserted until actually completed.",
+    "The previously failed 14,400-second total cap is retained in historical v5 records; this v6 run uses the newly approved 28,800-second cumulative cap."
+  ],
+  "resource_limits": {
+    "aggregate_process_tree_rss_bytes": 4294967296,
+    "cumulative_includes": [
+      "initialization",
+      "training_generation",
+      "feasibility_pilot",
+      "production_recommendation",
+      "intervention_evaluation",
+      "bootstrap"
+    ],
+    "initialization_stage_wall_seconds": 3600,
+    "parallel_sampling": 1,
+    "pilot_recommendation_stage_wall_seconds": 900,
+    "response_rows_per_task_stratum_max": 25000,
+    "wall_seconds_cumulative": 28800
+  },
+  "run_id": "s7-causalassembly-two-station-tasks-20261201-v6",
+  "schema": "RESEARCH_S7_EXTERNAL_CONTRACT_V6",
+  "stopping_and_resume": [
+    "No replacement seeds or response draws after outcome review.",
+    "No overwrite of any run output.",
+    "Recommendation and response outputs remain in the external private run root.",
+    "A cap or technical failure preserves completed files and is reported as partial; it does not authorize a changed cohort."
+  ],
+  "resource_contract_change": {
+    "prior_cumulative_wall_seconds": 14400,
+    "approved_cumulative_wall_seconds": 28800,
+    "inherited_elapsed_seconds": 3938.188,
+    "newly_available_seconds": 24861.812,
+    "process_tree_rss_bytes": 4294967296,
+    "parallel_sampling": 1,
+    "scientific_contract_changed": false
+  }
+}
